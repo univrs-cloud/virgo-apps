@@ -480,7 +480,7 @@
 			"name": "music",
 			"title": "Music",
 			"description": "Navidrome music server with Soulbeet, which finds music on Soulseek, tags it and adds it to the library.",
-			"note": "Create the Navidrome admin account first, then sign in to Soulbeet with it.",
+			"note": "Create the Navidrome admin account first. Then sign in to Soulbeet as admin with the password admin, choose a new password and connect the Navidrome admin account under Settings > Users.",
 			"logo": "https://apps.univrs.cloud/images/navidrome.svg",
 			"embed": true,
 			"repository": {
@@ -524,12 +524,6 @@
 						}
 					],
 					"editable": true
-				},
-				{
-					"type": "password",
-					"label": "Secret",
-					"description": "Key Soulbeet uses to encrypt stored tokens and credentials.",
-					"name": "SECRET"
 				},
 				{
 					"type": "text",
