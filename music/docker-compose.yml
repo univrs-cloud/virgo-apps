@@ -27,6 +27,7 @@ services:
       - DOWNLOAD_PATH=/downloads
       - NAVIDROME_URL=http://navidrome:4533
       - NAVIDROME_MUSIC_PATH=/music
+      - NAVIDROME_PUBLIC_URL=https://navidrome.${DOMAIN}
     volumes:
       - ${APP_DIR:-/messier/apps/music}/soulbeet:/data
       - ${APP_DIR:-/messier/apps/music}/slskd/downloads:/downloads
