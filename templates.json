@@ -171,10 +171,9 @@
 				{
 					"type": "text",
 					"label": "IP address",
-					"description": "The virtual IP if this node has one, otherwise the node's LAN address. Pi-hole answers DNS on port 53 here and hands this address to clients.",
+					"description": "The virtual IP of this node. Pi-hole answers DNS on port 53 here and hands this address to clients.",
 					"name": "INGRESS_IP",
-					"default": "192.168.100.2",
-					"editable": true
+					"default": ""
 				},
 				{
 					"type": "radio",
