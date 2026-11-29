@@ -4,6 +4,7 @@ services:
     environment:
       - ND_MUSICFOLDER=/music/_default
       - ND_SCANNER_PURGEMISSING=always
+      - ND_PID_ALBUM=albumartistid,album,albumversion
     volumes:
       - ${APP_DIR:-/messier/apps/music}/library:/music:ro
       - ${APP_DIR:-/messier/apps/music}/navidrome:/data
