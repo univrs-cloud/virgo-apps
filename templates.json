@@ -365,63 +365,6 @@
 			]
 		},
 		{
-			"name": "wetty",
-			"title": "Terminal",
-			"description": "A terminal in a browser.",
-			"logo": "https://apps.univrs.cloud/images/terminal.svg",
-			"embed": true,
-			"scope": "node",
-			"repository": {
-				"url": "https://apps.univrs.cloud/",
-				"stackfile": "wetty/docker-compose.yml"
-			},
-			"categories": [
-				"System"
-			],
-			"platforms": [
-				"arm64",
-				"amd64"
-			],
-			"env": [
-				{
-					"type": "text",
-					"label": "Domain",
-					"description": "Base domain of this node. The browser terminal is served on the terminal subdomain.",
-					"name": "DOMAIN",
-					"readonly": true,
-					"default": "",
-					"prefix": "terminal.",
-					"auth": {
-						"policy": "required"
-					}
-				},
-				{
-					"type": "radio",
-					"label": "HTTPS certificate",
-					"description": "Let's Encrypt needs the domain's public DNS to point at this network and port 80 forwarded to this node. Use self-signed when the domain only resolves on the local network or the node is behind CGNAT.",
-					"name": "CERTRESOLVER",
-					"select": [
-						{
-							"value": "le",
-							"text": "Let's Encrypt (DNS points here, port 80 forwarded)",
-							"default": true
-						},
-						{
-							"value": "",
-							"text": "Self-signed (local network only)"
-						}
-					]
-				},
-				{
-					"type": "text",
-					"label": "Host",
-					"description": "Address Wetty opens the SSH session to, normally this node.",
-					"name": "SSHHOST",
-					"default": "192.168.100.2"
-				}
-			]
-		},
-		{
 			"name": "qbittorrent",
 			"title": "qBittorrent",
 			"description": "A BitTorrent client.",
