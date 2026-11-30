@@ -12,9 +12,20 @@ services:
         for f in .traefik.yml go.mod rewrite_headers.go; do \
           wget -O /tmp/$$f $$U/$$f && [ -s /tmp/$$f ] && mv /tmp/$$f $$P/$$f; \
         done; \
-        if [ ! -s $$P/.traefik.yml ] || [ ! -s $$P/go.mod ] || [ ! -s $$P/rewrite_headers.go ]; then \
-          sed -i '/- "embed-csp"/d' /config/traefik.yml; \
+        C=/plugins/src/github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin; \
+        V=https://apps.univrs.cloud/traefik/plugins/crowdsec-bouncer; \
+        F=".traefik.yml go.mod bouncer.go version.go pkg/cache/cache.go pkg/captcha/captcha.go pkg/configuration/configuration.go pkg/ip/ip.go pkg/location/location.go pkg/logger/logger.go vendor/modules.txt vendor/github.com/leprosus/golang-ttl-map/map.go vendor/github.com/maxlerebourg/simpleredis/simpleredis.go"; \
+        for f in $$F; do \
+          mkdir -p $$(dirname $$C/$$f); \
+          wget -O /tmp/plugin-file $$V/$$f && [ -s /tmp/plugin-file ] && mv /tmp/plugin-file $$C/$$f; \
+        done; \
+        if [ ! -s $$P/.traefik.yml ] || [ ! -s $$P/go.mod ] || [ ! -s $$P/rewrite_headers.go ] || ! (cd $$C && for f in $$F; do [ -s $$f ] || exit 1; done); then \
+          sed -i '/- "embed-csp"/d;/- "crowdsec"/d' /config/traefik.yml; \
         fi; \
+        wget -O /crowdsec/acquis.yaml https://apps.univrs.cloud/traefik/crowdsec/acquis.yaml; \
+        mkdir -p /crowdsec/secrets; \
+        [ -f /crowdsec/secrets/bouncer_key_traefik ] || head -c 64 /dev/urandom | base64 | tr -d "\n" > /crowdsec/secrets/bouncer_key_traefik; \
+        touch /logs/access.log; \
         touch /config/.init_complete; \
         sleep 10; \
         rm -f /config/.init_complete; \
@@ -23,6 +34,8 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${APP_DIR:-/messier/apps/traefik}/config:/config
       - ${APP_DIR:-/messier/apps/traefik}/plugins:/plugins
+      - ${APP_DIR:-/messier/apps/traefik}/crowdsec:/crowdsec
+      - ${APP_DIR:-/messier/apps/traefik}/logs:/logs
     networks:
       - virgo
     restart: "no"
@@ -41,9 +54,11 @@ services:
       - HTTPREQ_ENDPOINT=http://172.30.0.1:2999/acme
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${APP_DIR:-/messier/apps/traefik}/crowdsec/secrets/bouncer_key_traefik:/etc/traefik/crowdsec_bouncer_key:ro
       - ${APP_DIR:-/messier/apps/traefik}/config:/etc/traefik/config
       - ${APP_DIR:-/messier/apps/traefik}/plugins:/plugins-local
       - ${APP_DIR:-/messier/apps/traefik}/letsencrypt:/letsencrypt
+      - ${APP_DIR:-/messier/apps/traefik}/logs:/logs
     command:
       # Global
       - "--global.sendAnonymousUsage=false"
@@ -52,6 +67,9 @@ services:
       - "--api.dashboard=true"
       - "--api.insecure=false"
       - "--ping=true"
+      # Access log
+      - "--accesslog=true"
+      - "--accesslog.filepath=/logs/access.log"
       # EntryPoints
       #- "--entrypoints.ssh.address=:22"
       - "--entrypoints.http.address=:80"
@@ -60,12 +78,13 @@ services:
       - "--entrypoints.https.address=:443"
       - "--entrypoints.https.http.aliasHeadersStrategy=keep"
       - "--entrypoints.https.http.tls=true"
-      - "--entrypoints.https.http.middlewares=default-ratelimit@file"
+      - "--entrypoints.https.http.middlewares=https-defaults@file"
       - "--entryPoints.https.forwardedHeaders.insecure=false"
       - "--entryPoints.https.forwardedHeaders.trustedIPs=10.8.0.0/16,172.16.0.0/12,192.168.0.0/16"
       - "--entryPoints.https.proxyProtocol.trustedIPs=10.8.0.0/16,172.16.0.0/12,192.168.0.0/16"
       # Plugins
       - "--experimental.localPlugins.rewriteheaders.moduleName=github.com/XciD/traefik-plugin-rewrite-headers"
+      - "--experimental.localPlugins.crowdsec.moduleName=github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin"
       # Providers
       - "--providers.docker=true"
       - "--providers.docker.network=virgo"
@@ -102,6 +121,7 @@ services:
     networks:
       virgo:
         ipv4_address: 172.30.0.2
+      crowdsec: {}
     depends_on:
       init:
         condition: service_healthy
@@ -109,6 +129,24 @@ services:
       test: ["CMD", "traefik", "healthcheck", "--ping"]
     restart: always
 
+  crowdsec:
+    image: crowdsecurity/crowdsec:latest
+    environment:
+      - COLLECTIONS=crowdsecurity/traefik
+    volumes:
+      - ${APP_DIR:-/messier/apps/traefik}/logs:/var/log/traefik:ro
+      - ${APP_DIR:-/messier/apps/traefik}/crowdsec/acquis.yaml:/etc/crowdsec/acquis.d/traefik.yaml:ro
+      - ${APP_DIR:-/messier/apps/traefik}/crowdsec/secrets/bouncer_key_traefik:/run/secrets/bouncer_key_traefik:ro
+      - ${APP_DIR:-/messier/apps/traefik}/crowdsec/config:/etc/crowdsec
+      - ${APP_DIR:-/messier/apps/traefik}/crowdsec/data:/var/lib/crowdsec/data
+    networks:
+      - crowdsec
+    depends_on:
+      init:
+        condition: service_healthy
+    restart: always
+
 networks:
+  crowdsec: {}
   virgo:
     external: true

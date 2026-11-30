@@ -3,6 +3,25 @@ http:
     insecure-transport:
       insecureSkipVerify: true
   middlewares:
+    https-defaults:
+      chain:
+        middlewares:
+          - "crowdsec"
+          - "default-ratelimit"
+    crowdsec:
+      plugin:
+        crowdsec:
+          enabled: true
+          crowdsecMode: stream
+          crowdsecLapiHost: "crowdsec:8080"
+          crowdsecLapiKeyFile: "/etc/traefik/crowdsec_bouncer_key"
+          updateIntervalSeconds: 15
+          updateMaxFailure: -1
+          streamStartupBlock: false
+          forwardedHeadersTrustedIps:
+            - "10.8.0.0/16"
+            - "172.16.0.0/12"
+            - "192.168.0.0/16"
     default-ratelimit:
       rateLimit:
         average: 1000
