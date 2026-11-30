@@ -125,6 +125,9 @@ services:
     depends_on:
       init:
         condition: service_healthy
+      crowdsec:
+        condition: service_healthy
+        required: false
     healthcheck:
       test: ["CMD", "traefik", "healthcheck", "--ping"]
     restart: always
@@ -144,6 +147,12 @@ services:
     depends_on:
       init:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "cscli", "lapi", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     restart: always
 
 networks:
