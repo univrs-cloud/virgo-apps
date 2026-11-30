@@ -33,9 +33,9 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${APP_DIR:-/messier/apps/traefik}/config:/config
+      - ${APP_DIR:-/messier/apps/traefik}/logs:/logs
       - ${APP_DIR:-/messier/apps/traefik}/plugins:/plugins
       - ${APP_DIR:-/messier/apps/traefik}/crowdsec:/crowdsec
-      - ${APP_DIR:-/messier/apps/traefik}/logs:/logs
     networks:
       - virgo
     restart: "no"
@@ -56,9 +56,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ${APP_DIR:-/messier/apps/traefik}/crowdsec/secrets/bouncer_key_traefik:/etc/traefik/crowdsec_bouncer_key:ro
       - ${APP_DIR:-/messier/apps/traefik}/config:/etc/traefik/config
-      - ${APP_DIR:-/messier/apps/traefik}/plugins:/plugins-local
-      - ${APP_DIR:-/messier/apps/traefik}/letsencrypt:/letsencrypt
       - ${APP_DIR:-/messier/apps/traefik}/logs:/logs
+      - ${APP_DIR:-/messier/apps/traefik}/letsencrypt:/letsencrypt
+      - ${APP_DIR:-/messier/apps/traefik}/plugins:/plugins-local
     command:
       # Global
       - "--global.sendAnonymousUsage=false"
