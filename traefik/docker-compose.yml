@@ -23,6 +23,7 @@ services:
           sed -i '/- "embed-csp"/d;/- "crowdsec"/d' /config/traefik.yml; \
         fi; \
         wget -O /crowdsec/acquis.yaml https://apps.univrs.cloud/traefik/crowdsec/acquis.yaml; \
+        wget -O /crowdsec/profiles.yaml https://apps.univrs.cloud/traefik/crowdsec/profiles.yaml; \
         mkdir -p /crowdsec/secrets; \
         [ -f /crowdsec/secrets/bouncer_key_traefik ] || head -c 64 /dev/urandom | base64 | tr -d "\n" > /crowdsec/secrets/bouncer_key_traefik; \
         touch /logs/access.log; \
@@ -139,6 +140,7 @@ services:
     volumes:
       - ${APP_DIR:-/messier/apps/traefik}/logs:/var/log/traefik:ro
       - ${APP_DIR:-/messier/apps/traefik}/crowdsec/acquis.yaml:/etc/crowdsec/acquis.d/traefik.yaml:ro
+      - ${APP_DIR:-/messier/apps/traefik}/crowdsec/profiles.yaml:/etc/crowdsec/profiles.yaml:ro
       - ${APP_DIR:-/messier/apps/traefik}/crowdsec/secrets/bouncer_key_traefik:/run/secrets/bouncer_key_traefik:ro
       - ${APP_DIR:-/messier/apps/traefik}/crowdsec/config:/etc/crowdsec
       - ${APP_DIR:-/messier/apps/traefik}/crowdsec/data:/var/lib/crowdsec/data
