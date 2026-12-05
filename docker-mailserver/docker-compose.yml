@@ -95,6 +95,9 @@ services:
         condition: service_healthy
       unbound:
         condition: service_healthy
+    healthcheck:
+      test: dms-healthcheck
+      start_period: 30s
     restart: always
     stop_grace_period: 1m
     cap_add:
