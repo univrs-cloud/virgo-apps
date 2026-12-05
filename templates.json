@@ -890,7 +890,7 @@
 			"name": "dockhand",
 			"title": "Dockhand",
 			"description": "A simple Docker management dashboard.",
-			"logo": "https://apps.univrs.cloud/images/dockhand.png",
+			"logo": "https://apps.univrs.cloud/images/dockhand.svg",
 			"embed": true,
 			"scope": "node",
 			"repository": {
