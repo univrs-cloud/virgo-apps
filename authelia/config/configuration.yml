@@ -17,6 +17,9 @@ access_control:
     networks:
       - "192.168.0.0/16" #bypass if connected on local network
       - "10.8.0.0/16" #bypass if connected over VPN
+  - domain: ["{{ join `.` (slice (splitList `.` (env `DOMAIN`)) 1) }}", "*.{{ join `.` (slice (splitList `.` (env `DOMAIN`)) 1) }}", "*.{{ env `DOMAIN` }}", "{{ env `DOMAIN` }}"]
+    subject: "group:two-factor"
+    policy: "two_factor"
 
 session:
   cookies:
