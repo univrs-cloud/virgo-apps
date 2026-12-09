@@ -13,7 +13,7 @@ http:
         crowdsec:
           enabled: true
           crowdsecMode: stream
-          crowdsecLapiHost: "crowdsec:8080"
+          crowdsecLapiHost: "crowdsec.:8080"
           crowdsecLapiKeyFile: "/etc/traefik/crowdsec_bouncer_key"
           updateIntervalSeconds: 15
           updateMaxFailure: -1
