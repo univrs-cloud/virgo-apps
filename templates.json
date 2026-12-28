@@ -489,6 +489,68 @@
 			]
 		},
 		{
+			"name": "frigate",
+			"title": "Frigate",
+			"description": "A video recorder for IP cameras with live view, recordings and playback.",
+			"note": "Sign in to Frigate as admin with the password set here, then add cameras under Settings > Camera management.",
+			"logo": "https://apps.univrs.cloud/images/frigate.svg",
+			"embed": true,
+			"repository": {
+				"url": "https://apps.univrs.cloud/",
+				"stackfile": "frigate/docker-compose.yml"
+			},
+			"categories": [
+				"Media"
+			],
+			"platforms": [
+				"amd64"
+			],
+			"ports": [
+				"8555/tcp",
+				"8555/udp"
+			],
+			"env": [
+				{
+					"type": "text",
+					"label": "Domain",
+					"description": "Base domain of this node. The web interface is served on the frigate subdomain.",
+					"name": "DOMAIN",
+					"default": "",
+					"prefix": "frigate.",
+					"auth": {
+						"policy": "required"
+					},
+					"editable": true
+				},
+				{
+					"type": "radio",
+					"label": "HTTPS certificate",
+					"description": "Let's Encrypt needs the domain's public DNS to point at this network and port 80 forwarded to this node. Use self-signed when the domain only resolves on the local network or the node is behind CGNAT.",
+					"name": "CERTRESOLVER",
+					"select": [
+						{
+							"value": "le",
+							"text": "Let's Encrypt (DNS points here, port 80 forwarded)",
+							"default": true
+						},
+						{
+							"value": "",
+							"text": "Self-signed (local network only)"
+						}
+					],
+					"editable": true
+				},
+				{
+					"type": "password",
+					"label": "Password (administrator)",
+					"description": "Password of the Frigate admin account. Frigate needs at least 12 characters.",
+					"name": "PASSWORD",
+					"default": "",
+					"editable": true
+				}
+			]
+		},
+		{
 			"name": "nextcloud",
 			"title": "Nextcloud",
 			"description": "A file sharing and collaboration platform that allows users to store, access, and share their data from any device or location.",
