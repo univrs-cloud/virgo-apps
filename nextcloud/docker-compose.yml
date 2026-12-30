@@ -54,6 +54,10 @@ services:
       - MYSQL_ROOT_PASSWORD=nextcloud
     volumes:
       - ${APP_DIR:-/messier/apps/nextcloud}/db:/config
+    configs:
+      - source: db-memory
+        target: /custom-cont-init.d/db-memory
+        mode: "0755"
     networks:
       - internal
     restart: unless-stopped
@@ -81,6 +85,17 @@ configs:
     content: |
       [www]
       pm.max_children = 50
+  db-memory:
+    content: |
+      #!/bin/bash
+      memory=$$(awk '/^MemTotal:/ { print int($$2 / 1048576) }' /proc/meminfo)
+      size=512M
+      if [ "$$memory" -ge 12 ]; then
+        size=2G
+      elif [ "$$memory" -ge 6 ]; then
+        size=1G
+      fi
+      printf '%s' "--innodb-buffer-pool-size=$$size" > /run/s6/container_environment/CLI_OPTS
 
 networks:
   internal:
