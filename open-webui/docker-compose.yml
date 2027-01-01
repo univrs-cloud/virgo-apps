@@ -1,0 +1,25 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    environment:
+      - WEBUI_URL=https://ai.${DOMAIN}
+      - CORS_ALLOW_ORIGIN=https://ai.${DOMAIN}
+      - WEBUI_SECRET_KEY_FILE=/app/backend/data/.webui_secret_key
+    volumes:
+      - ${APP_DIR:-/messier/apps/open-webui}/data:/app/backend/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.allowNonRunning=true"
+      - "traefik.http.services.open-webui.loadbalancer.server.port=8080"
+      - "traefik.http.routers.open-webui.service=open-webui"
+      - "traefik.http.routers.open-webui.rule=Host(`ai.${DOMAIN}`)"
+      - "traefik.http.routers.open-webui.entrypoints=https"
+      - "traefik.http.routers.open-webui.tls.certresolver=${CERTRESOLVER:+${CERTRESOLVER}}"
+      - "traefik.http.routers.open-webui.middlewares=secure-headers@file"
+    networks:
+      - virgo
+    restart: unless-stopped
+
+networks:
+  virgo:
+    external: true

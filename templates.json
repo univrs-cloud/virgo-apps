@@ -28,7 +28,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The dashboard is served on the traefik subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"readonly": true,
 					"default": "",
@@ -141,7 +141,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The admin interface is served on the pihole subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "pihole.",
@@ -252,7 +252,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The VPN interface is served on the vpn subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "vpn.",
@@ -334,7 +334,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The Rspamd filter interface is served on the rspamd subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "rspamd.",
@@ -388,7 +388,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The web interface is served on the torrent subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "torrent.",
@@ -440,7 +440,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. Navidrome is served on the navidrome subdomain and Soulbeet on the soulbeet subdomain.",
+					"description": "Base domain of this node. Soulbeet is served on the soulbeet subdomain.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "navidrome.",
@@ -510,7 +510,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. Nextcloud is served on the nextcloud subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "nextcloud.",
@@ -564,7 +564,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The high-performance backend is served on the talk subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "talk.",
@@ -635,7 +635,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The whiteboard is served under the whiteboard path on the nextcloud subdomain, so it shares the origin with Nextcloud.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "nextcloud.",
@@ -692,7 +692,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The editor is served under the euro-office path on the nextcloud subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "nextcloud.",
@@ -728,6 +728,56 @@
 			]
 		},
 		{
+			"name": "open-webui",
+			"title": "Open WebUI",
+			"description": "A private AI chat interface that works with cloud and local models.",
+			"note": "Create the administrator account right after installing: the first account created becomes the administrator. Then open Settings > Connections (admin section) and add the address and API key of your AI provider.",
+			"logo": "https://apps.univrs.cloud/images/open-webui.svg",
+			"embed": true,
+			"repository": {
+				"url": "https://apps.univrs.cloud/",
+				"stackfile": "open-webui/docker-compose.yml"
+			},
+			"categories": [
+				"Productivity"
+			],
+			"platforms": [
+				"arm64",
+				"amd64"
+			],
+			"env": [
+				{
+					"type": "text",
+					"label": "Domain",
+					"description": "Base domain of this node.",
+					"name": "DOMAIN",
+					"default": "",
+					"prefix": "ai.",
+					"auth": {
+						"policy": "none"
+					}
+				},
+				{
+					"type": "radio",
+					"label": "HTTPS certificate",
+					"description": "Let's Encrypt needs the domain's public DNS to point at this network and port 80 forwarded to this node. Use self-signed when the domain only resolves on the local network or the node is behind CGNAT.",
+					"name": "CERTRESOLVER",
+					"select": [
+						{
+							"value": "le",
+							"text": "Let's Encrypt (DNS points here, port 80 forwarded)",
+							"default": true
+						},
+						{
+							"value": "",
+							"text": "Self-signed (local network only)"
+						}
+					],
+					"editable": true
+				}
+			]
+		},
+		{
 			"name": "gitea",
 			"title": "Gitea",
 			"description": "Git hosting, code review, team collaboration, package registry and CI/CD.",
@@ -748,7 +798,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. Gitea is served on the gitea subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "gitea.",
@@ -850,7 +900,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The dashboard is served on the analytics subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "analytics.",
@@ -908,7 +958,7 @@
 				{
 					"type": "text",
 					"label": "Domain",
-					"description": "Base domain of this node. The dashboard is served on the dockhand subdomain.",
+					"description": "Base domain of this node.",
 					"name": "DOMAIN",
 					"default": "",
 					"prefix": "dockhand.",
